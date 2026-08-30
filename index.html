@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HabitMatrix - Daily Progress & Anti-Habit Tracker</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+    <header class="app-header">
+        <h1>Habit<span>Matrix</span></h1>
+        <div id="auth-controls">
+            <span id="user-display"></span>
+            <button id="logout-btn" class="btn btn-secondary hidden">Logout</button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <!-- Matrix Dashboard Section -->
+        <section class="card matrix-card">
+            <div class="card-header">
+                <h2>151-Day Performance Matrix</h2>
+                <div class="legend">
+                    <span class="legend-item cell-100">100%</span>
+                    <span class="legend-item cell-partial-high">50-99%</span>
+                    <span class="legend-item cell-partial-low">1-49%</span>
+                    <span class="legend-item cell-0">0%</span>
+                    <span class="legend-item cell-empty">No Data</span>
+                </div>
+            </div>
+            <div id="matrix-grid" class="matrix-grid"></div>
+        </section>
+
+        <!-- Daily Log Entry Drawer/Form -->
+        <section class="card form-card">
+            <h2>Daily Log Entry</h2>
+            <form id="daily-log-form">
+                <div class="form-group">
+                    <label for="log-date">Date</label>
+                    <input type="date" id="log-date" required />
+                </div>
+
+                <div class="tracker-columns">
+                    <!-- Positive Habits Section -->
+                    <div class="tracker-column">
+                        <h3>To-Dos (Positive Habits)</h3>
+                        <div id="todos-list" class="dynamic-list"></div>
+                        <button type="button" id="add-todo-btn" class="btn btn-small">+ Add To-Do</button>
+                    </div>
+
+                    <!-- Anti-Habits Section -->
+                    <div class="tracker-column">
+                        <h3>Don't-Dos (Anti-Habits)</h3>
+                        <div id="dontdos-list" class="dynamic-list"></div>
+                        <button type="button" id="add-dontdo-btn" class="btn btn-small">+ Add Don't-Do</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reflection">Daily Reflection (Max 250 chars)</label>
+                    <textarea id="reflection" maxlength="250" rows="3" placeholder="How did today go?"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Daily Log</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/matrix.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
